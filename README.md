@@ -30,6 +30,11 @@
 - [Wokwi 定时器中断 PWM 闯关指南](work%2003/闯关指南.md)
 - [任务、常量、频率换算、运行方式与验收清单](work%2003/README.md)
 
+## work4 学习资料
+
+- [Wokwi UART 串口遥控 RGB 灯闯关指南](work%2004/闯关指南.md)
+- [任务、协议、接线、运行方式与验收清单](work%2004/README.md)
+
 ## 开源许可
 
 本项目采用 [MIT License](LICENSE)。
