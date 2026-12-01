@@ -143,7 +143,8 @@ Wokwi 元件类型：
 1. 打开 <https://wokwi.com/>，登录后新建 Pico + MicroPython 工程，或打开上周工程。
 2. 把本目录 [`diagram.json`](diagram.json) 的内容粘贴到 Wokwi 的 `diagram.json` 标签页，确认三路 RGB 和串口监视器接线都在。
 3. 把本目录 [`main.py`](main.py) 粘贴到代码编辑器，点运行。
-4. 打开串口监视器，应看到欢迎信息和帮助；输入 `R`、`SET G 128`、`BREATHE OFF`、`STATUS` 等指令，**每行按回车发送**。
+4. 打开底部的串口监视器（`Serial Monitor` 标签），应看到欢迎信息和帮助；输入 `R`、`SET G 128`、`BREATHE OFF`、`STATUS` 等指令，**每行按回车发送**。
+   `diagram.json` 里已把 `serialMonitor.display` 设为 `always`，监视器会一直显示；如果面板被折叠，点底部标签或小箭头展开。
 5. 做任务一“回显”验收：把 `ECHO` 改成 `True` 再运行，输入什么就回什么；演示完改回 `False`。
 6. 做压力测试：连续快速发送 20 条指令，回执应全部按顺序出现，灯不卡顿。
 7. 验证通过后，把 `main.py`（和改过的 `diagram.json`）同步回本目录。
