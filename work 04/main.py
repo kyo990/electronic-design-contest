@@ -1,9 +1,22 @@
-# work4 最终实现：UART 串口指令遥控 RGB 灯 + 定时器中断呼吸
-# 对应《闯关指南.md》第 0–8 关；协议逻辑已通过 PC 侧自测，Wokwi 在线验收请逐项确认。
-# 学习时请按各关自己写，写完再和这份对照，不要一开始就抄。
+# work4 最终实现：串口指令遥控 RGB 灯 + 定时器中断呼吸
+# 对应《闯关指南.md》第 0–8 关。
+#
+# 运行通道：
+#   USE_UART = False -> USB CDC 串口（Wokwi 仿真用；print 输出，select.poll 接收）
+#   USE_UART = True  -> UART0（真实硬件：GP0=TX、GP1=RX、115200）
+# 协议解析、指令表、帧处理两种通道完全共用，只有收发这一层不同。
+#
+# 为什么仿真默认用 USB CDC：Wokwi 的 Pico MicroPython 固件里，
+# machine.UART 的构造函数会卡死不返回（UART0/UART1、多个固件版本均可复现）。
+# 因此仿真阶段用 USB 串口验证协议，UART 版本代码保留，插上真实板子时
+# 把 USE_UART 改成 True 即可。
 
-from machine import Pin, Timer, UART
+import sys
 import time
+from machine import Pin, Timer
+
+# ---------------- 通道选择 ----------------
+USE_UART = False         # Wokwi 仿真用 False；真实硬件改成 True
 
 # ---------------- 串口参数 ----------------
 UART_ID = 0              # UART0：TX=GP0，RX=GP1
@@ -28,14 +41,28 @@ duty = [0, 0, 0]         # 当前三路占空比，0~255
 breathe_on = True        # 上电默认开启呼吸
 phase = 0                # 呼吸相位，0~255
 uart = None
+poller = None
 timer = None
 rxbuf = bytearray()      # 当前帧的字节缓冲
 overflow = False         # 当前帧是否已判定超长
 
 
 def send(text):
-    # 监视器接在 UART0 上，所有输出都必须走 uart.write，print 是看不到的
-    uart.write((text + "\n").encode())
+    # 仿真走 USB CDC（print），硬件走 UART0
+    if USE_UART:
+        uart.write((text + "\n").encode())
+    else:
+        print(text)
+
+
+def echo_byte(byte):
+    # 逐字符回显：通道跟着 USE_UART 走
+    if not ECHO:
+        return
+    if USE_UART:
+        uart.write(bytes([byte]))
+    else:
+        sys.stdout.write(chr(byte))
 
 
 def set_duty(r, g, b):
@@ -210,36 +237,51 @@ def add_byte(byte):
 
 def feed(data):
     for byte in data:
-        if ECHO:
-            uart.write(bytes([byte]))
+        echo_byte(byte)
         if byte == 10 or byte == 13:    # \n 或 \r：一帧结束，兼容 LF/CR/CRLF
             end_frame()
         else:
             add_byte(byte)
 
 
-def pump_uart():
-    # 非阻塞：先问有多少字节，再一次性读走，绝不在主循环里空等
-    n = uart.any()
-    if n:
-        data = uart.read(n)
-        if data:
-            feed(data)
+def pump_input():
+    # 非阻塞：UART 用 any()/read()，USB 用 select.poll + read(1)
+    if USE_UART:
+        n = uart.any()
+        if n:
+            data = uart.read(n)
+            if data:
+                feed(data)
+        return
+    while poller.poll(0):
+        ch = sys.stdin.read(1)
+        if not ch:
+            break
+        feed(ch.encode())
 
 
 def setup():
-    global uart, leds, timer
+    global uart, poller, leds, timer
     leds = [Pin(p, Pin.OUT) for p in LED_PINS]
-    uart = UART(UART_ID, baudrate=BAUD)
+    if USE_UART:
+        from machine import UART
+        uart = UART(UART_ID, baudrate=BAUD)
+    else:
+        import select
+        poller = select.poll()
+        poller.register(sys.stdin, select.POLLIN)
     timer = Timer()
     timer.init(period=TICK_MS, mode=Timer.PERIODIC, callback=on_tick)
-    send("Pico RGB UART ready | Raspberry Pi Pico @ %d baud" % BAUD)
+    if USE_UART:
+        send("Pico RGB UART ready | Raspberry Pi Pico @ %d baud" % BAUD)
+    else:
+        send("Pico RGB USB ready | Raspberry Pi Pico @ %d baud" % BAUD)
     send_help()
 
 
 if __name__ == "__main__":
     setup()
     while True:
-        pump_uart()
+        pump_input()
         advance_breathe()
         time.sleep_ms(LOOP_MS)

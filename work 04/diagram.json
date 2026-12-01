@@ -8,7 +8,7 @@
       "id": "pico",
       "top": -156.75,
       "left": 147.6,
-      "attrs": { "env": "micropython-20260406-v1.28.0" }
+      "attrs": { "env": "micropython-20231227-v1.22.0" }
     },
     {
       "type": "wokwi-rgb-led",
@@ -46,9 +46,7 @@
     [ "rgb1:B", "r3:1", "green", [ "v0" ] ],
     [ "r1:2", "pico:GP10", "green", [ "v0" ] ],
     [ "r2:2", "pico:GP11", "green", [ "v0" ] ],
-    [ "r3:2", "pico:GP12", "green", [ "v0" ] ],
-    [ "$serialMonitor:RX", "pico:GP0", "" ],
-    [ "$serialMonitor:TX", "pico:GP1", "" ]
+    [ "r3:2", "pico:GP12", "green", [ "v0" ] ]
   ],
   "serialMonitor": {
     "display": "always",
