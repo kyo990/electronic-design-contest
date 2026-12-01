@@ -12,6 +12,10 @@ Thumbs.db
 work 01/project/
 work 01/project.zip
 
+# Wokwi / logic analyzer artifacts (local outputs, not part of the project)
+*.vcd
+work 03/pulseview-*.exe
+
 # Course task book (not redistributed in the public repository)
 work 01/Wokwi点亮RGB灯训练任务书.pdf
 work 02/Wokwi第二周任务书.pdf
