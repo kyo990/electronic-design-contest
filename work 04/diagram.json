@@ -51,7 +51,7 @@
     [ "$serialMonitor:TX", "pico:GP1", "" ]
   ],
   "serialMonitor": {
-    "display": "auto",
+    "display": "always",
     "newline": "lf",
     "convertEol": false
   },
