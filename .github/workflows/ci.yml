@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile MicroPython entry points
+        run: |
+          python -m py_compile "work 01/main.py" "work 02/main.py" "work 03/main.py" "work 04/main.py"
+
+      - name: Validate Wokwi diagrams
+        run: |
+          for f in "work 01/diagram.json" "work 02/diagram.json" "work 03/diagram.json" "work 04/diagram.json"; do
+            python -m json.tool "$f" > /dev/null
+          done
+
+      - name: Run work4 protocol self-test
+        working-directory: "work 04"
+        run: python selftest.py

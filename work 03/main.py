@@ -64,7 +64,11 @@ def color_wheel():
             x = (phase + k * 33) % 100
             color[k] = 100 - abs(2 * x - 100)
         scale = min(100, phase * FADE_STEP, (99 - phase) * FADE_STEP)
-        set_duty(color[0] * scale // 100, color[1] * scale // 100, color[2] * scale // 100)
+        set_duty(
+            color[0] * scale // 100,
+            color[1] * scale // 100,
+            color[2] * scale // 100,
+        )
         beat()
 
 
