@@ -21,8 +21,8 @@ def frame(duty):
 
 while True:
     # 上升：duty 0 -> 100，灯由暗到亮；右端 101 不包含，才能取到 100
-    for duty in range(0 , 101 , DUTY_STEP):
+    for duty in range(0, 101, DUTY_STEP):
         frame(duty)
     # 下降：duty 100 -> 0，灯由亮到暗；终点 -1 才能取到 0
-    for duty in range(100 , -1 , -DUTY_STEP):
+    for duty in range(100, -1, -DUTY_STEP):
         frame(duty)

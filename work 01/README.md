@@ -34,32 +34,32 @@ Wokwi 元件类型：
 - RGB 灯：`wokwi-rgb-led`，**默认共阳**，必须在 `attrs` 中设 `"common": "cathode"`
 - 电阻：`wokwi-resistor`，`"attrs": {"value": "220"}`
 
-### 实测颜色映射（待填写）
+### 实测颜色映射
 
 接线完成后，记录元件 R/G/B 脚实际对应的 Pico 引脚：
 
 | 元件脚 | 实际接的 Pico 引脚 | 代码中的顺序 |
 |---|---|---|
-| R |  |  |
-| G |  |  |
-| B |  |  |
+| R | GP10 | `PINS[0]` |
+| G | GP11 | `PINS[1]` |
+| B | GP12 | `PINS[2]` |
 
 ## 运行方式（Wokwi 网页版）
 
 1. 打开 <https://wokwi.com/>，登录后新建 Raspberry Pi Pico + MicroPython 工程。
 2. 在 `diagram.json` 对应的图形界面中摆元件、接线。
-3. 把 `main.py` 粘贴到在线编辑器中，点击运行。
-4. 在线验证通过后，把 `main.py` 和 `diagram.json` 同步回本目录。
+3. 把 `main.py` 粘贴到在线编辑器中，点击运行；应看到红绿蓝依次亮、全亮/全灭、黄青紫循环。
+4. 学习时按闯关指南逐关自己写，写完再和 `main.py` 对照。
 
 ## 本目录文件
 
 | 文件 | 说明 |
 |---|---|
 | `闯关指南.md` | 六关学习路径、填空骨架、验收点、排错表 |
-| `main.py` | MicroPython 程序（起点模板，按关卡逐步替换） |
+| `main.py` | 已通过验收的最终实现：单色、全亮/全灭、两两混色循环 |
 | `diagram.json` | 电路连线（已按共阴 RGB + GP10/11/12 配置） |
 | `README.md` | 任务、接线、运行方式 |
-| `NOTES.md` | 可选的学习记录模板 |
+| `NOTES.md` | 学习记录（进度与代码验收状态已更新） |
 
 ## 验收清单
 
