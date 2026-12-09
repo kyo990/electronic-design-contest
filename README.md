@@ -1,42 +1,45 @@
 # 电子设计竞赛项目
 
-三人协作的电子设计竞赛共享仓库，记录从 GPIO、软件 PWM、定时器中断 PWM 到 UART 文本协议的 Wokwi + MicroPython 训练成果。
+三人协作的电子设计竞赛共享仓库，记录 Wokwi 仿真与 K210 开发板两条训练线的成果：Wokwi 线从 GPIO、软件 PWM、定时器中断 PWM 到 UART 文本协议。
 
-## 项目进度
+## 项目进度（Wokwi 仿真任务）
 
 | 周次 | 主题 | 代码 | 学习资料 | 状态 |
 |---|---|---|---|---|
-| work 01 | GPIO 点亮 RGB 灯 / 颜色循环 | [main.py](work%2001/main.py) | [README](work%2001/README.md) · [闯关指南](work%2001/闯关指南.md) · [NOTES](work%2001/NOTES.md) | 代码已完成（2026-11-14） |
-| work 02 | 软件 PWM 呼吸灯 | [main.py](work%2002/main.py) | [README](work%2002/README.md) · [闯关指南](work%2002/闯关指南.md) · [NOTES](work%2002/NOTES.md) | 代码已完成（2026-12-01） |
-| work 03 | 定时器中断 PWM / 三路彩色流转 | [main.py](work%2003/main.py) | [README](work%2003/README.md) · [闯关指南](work%2003/闯关指南.md) · [NOTES](work%2003/NOTES.md) | 代码已完成（2026-11-28） |
-| work 04 | UART 文本协议 / 串口遥控呼吸灯 | [main.py](work%2004/main.py) | [README](work%2004/README.md) · [闯关指南](work%2004/闯关指南.md) · [NOTES](work%2004/NOTES.md) · [selftest.py](work%2004/selftest.py) | 仿真/文档完成（2026-12-07）；硬件 UART 待验 |
+| work 01 | GPIO 点亮 RGB 灯 / 颜色循环 | [main.py](Wokwi仿真任务/work%2001/main.py) | [README](Wokwi仿真任务/work%2001/README.md) · [闯关指南](Wokwi仿真任务/work%2001/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2001/NOTES.md) | 代码已完成（2026-11-14） |
+| work 02 | 软件 PWM 呼吸灯 | [main.py](Wokwi仿真任务/work%2002/main.py) | [README](Wokwi仿真任务/work%2002/README.md) · [闯关指南](Wokwi仿真任务/work%2002/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2002/NOTES.md) | 代码已完成（2026-12-01） |
+| work 03 | 定时器中断 PWM / 三路彩色流转 | [main.py](Wokwi仿真任务/work%2003/main.py) | [README](Wokwi仿真任务/work%2003/README.md) · [闯关指南](Wokwi仿真任务/work%2003/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2003/NOTES.md) | 代码已完成（2026-11-28） |
+| work 04 | UART 文本协议 / 串口遥控呼吸灯 | [main.py](Wokwi仿真任务/work%2004/main.py) | [README](Wokwi仿真任务/work%2004/README.md) · [闯关指南](Wokwi仿真任务/work%2004/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2004/NOTES.md) · [selftest.py](Wokwi仿真任务/work%2004/selftest.py) | 仿真/文档完成（2026-12-07）；硬件 UART 待验 |
+
+> K210 开发板训练线（`K210开发板/`）目前只保存第一周任务书资料，代码尚未入库。
 
 > 每周目录里的 `README.md` 是任务、接线、常量和验收清单；`闯关指南.md` 是分关学习路径；`NOTES.md` 是学习记录与复盘。
 
 ## 快速开始
 
 1. 打开 <https://wokwi.com/>，新建或打开 Raspberry Pi Pico + MicroPython 工程。
-2. 选一个 `work 0x` 目录，把 `diagram.json` 贴到 Wokwi 的 `diagram.json` 标签页，把 `main.py` 贴到代码编辑器。
+2. 选一个 `Wokwi仿真任务/work 0x` 目录，把 `diagram.json` 贴到 Wokwi 的 `diagram.json` 标签页，把 `main.py` 贴到代码编辑器。
 3. 点运行；接线、常量、运行方式和验收项见对应 `README.md`。
 4. work 04：仿真保持 `USE_UART=False`（USB CDC）；真实硬件改成 `True`（UART0、GP0/GP1、115200）。Wokwi 的 `machine.UART(...)` 会卡死，属已知限制。
 
 ## 验证
 
 ```bash
-python -m py_compile "work 01/main.py" "work 02/main.py" "work 03/main.py" "work 04/main.py"
+python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py"
 
-for f in "work 01/diagram.json" "work 02/diagram.json" "work 03/diagram.json" "work 04/diagram.json"; do
+for f in "Wokwi仿真任务/work 01/diagram.json" "Wokwi仿真任务/work 02/diagram.json" "Wokwi仿真任务/work 03/diagram.json" "Wokwi仿真任务/work 04/diagram.json"; do
   python -m json.tool "$f" > /dev/null
 done
 
-cd "work 04" && python selftest.py   # 39 passed, 0 failed
+cd "Wokwi仿真任务/work 04" && python selftest.py   # 39 passed, 0 failed
 ```
 
 GitHub Actions 在 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 里跑同样的检查。
 
 ## 目录说明
 
-- `work 01`–`work 04`：每周的代码、接线、任务说明、闯关指南和学习记录；
+- `Wokwi仿真任务/work 01`–`work 04`：每周的代码、接线、任务说明、闯关指南和学习记录；
+- `K210开发板/`：K210 开发板训练资料（课程任务书本地保存，不随公开仓库分发）；
 - `hardware/`、`software/`、`docs/`、`test/`：后续硬件、软件、文档和测试资料的预留目录；
 - `.github/workflows/`：CI 检查；
 - `README.md`、`LICENSE`：项目说明与 MIT 许可。
