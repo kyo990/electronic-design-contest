@@ -74,7 +74,7 @@
 | 部件 | 连接/说明 |
 |---|---|
 | Sipeed MAIX Bit（K210） | USB Type-C 数据线接电脑，5V 供电；用能传数据的线，不要用充电线 |
-| 板载 USB 转串口 | 旧版为 CH340/CH341，v2 版为 CH552；Windows 按 Sipeed“Maix Bit USB 驱动安装”页装对应驱动 |
+| 板载 USB 转串口 | 旧版 CH340/CH341，v2 版 CH552；部分批次为 FTDI FT2232D（USB 描述符 `Sipeed-Debug`，设备管理器出现两个 `USB Serial Port`，K210 控制台在第一个）。Windows 10/11 一般自动装好 FTDI 驱动；CH340/CH552 按 Sipeed“Maix Bit USB 驱动安装”页装驱动 |
 | 2.4 寸屏 | 2.4 寸 QVGA 320×240 TFT，24 针 0.5 mm FPC 接板上的 LCD 座；**断电插拔**，锁扣方向按实物（v2 为后锁） |
 | 摄像头 | 套件 OV2640，24 针 0.5 mm FPC 接摄像头座；**与 LCD 座不要插错** |
 | PC | 安装 MaixPy IDE（板型选 Maix Bit），负责编辑、运行、看 REPL 输出 |
@@ -83,8 +83,8 @@
 
 ## 运行方式（MaixPy IDE）
 
-1. 安装 MaixPy IDE（Sipeed 官方发布页）；Windows 按 Sipeed“Maix Bit USB 驱动安装”页安装板载 USB 转串口驱动（旧版 CH340/CH341，v2 版 CH552，以你的板子版本为准）。
-2. 用 Type-C 数据线连接开发板，在 IDE 中选择板型 **Maix Bit** 与串口（设备管理器里新出现的 COM 口），点击连接。
+1. 安装 MaixPy IDE（Sipeed 官方发布页）；Windows 按 Sipeed“Maix Bit USB 驱动安装”页安装板载 USB 转串口驱动（旧版 CH340/CH341，v2 版 CH552；FT2232D 批次由 Windows 自动安装 FTDI 驱动，以你的板子版本为准）。
+2. 用 Type-C 数据线连接开发板，在 IDE 中选择板型 **Maix Bit** 与串口（设备管理器里新出现的 COM 口），点击连接。FT2232D 批次会显示两个 `USB Serial Port`，选**第一个**（A 通道）；选第二个通常没有启动信息。
 3. 打开官方摄像头例程运行，确认 2.4 寸屏出现实时画面，再点停止。
 4. 色块工具入口：工具 → 机器视觉 → 阈值编辑器（菜单名以 IDE 版本为准），框选红色目标获取 LAB 阈值。
 5. 学习时按 [`闯关指南.md`](闯关指南.md) 逐关自己写；本周仓库不提供参考 `main.py`。
