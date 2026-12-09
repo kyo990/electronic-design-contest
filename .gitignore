@@ -9,18 +9,16 @@ __pycache__/
 Thumbs.db
 
 # Temporary Wokwi export (use diagram.json / main.py in the repo)
-work 01/project/
-work 01/project.zip
+Wokwi仿真任务/work 01/project/
+Wokwi仿真任务/work 01/project.zip
 
 # Wokwi / logic analyzer artifacts (local outputs, not part of the project)
 *.vcd
-work 03/pulseview-*.exe
+pulseview-*.exe
 
-# Course task book (not redistributed in the public repository)
-work 01/Wokwi点亮RGB灯训练任务书.pdf
-work 02/Wokwi第二周任务书.pdf
-work 03/Wokwi第三周任务书.pdf
-work 04/Wokwi第四周任务书.pdf
+# Course task books (not redistributed in the public repository)
+*任务书*.pdf
+*任务书*.docx
 
 # Local git bundle archive (not part of the project)
 *.bundle

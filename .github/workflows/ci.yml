@@ -23,14 +23,14 @@ jobs:
 
       - name: Compile MicroPython entry points
         run: |
-          python -m py_compile "work 01/main.py" "work 02/main.py" "work 03/main.py" "work 04/main.py"
+          python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py"
 
       - name: Validate Wokwi diagrams
         run: |
-          for f in "work 01/diagram.json" "work 02/diagram.json" "work 03/diagram.json" "work 04/diagram.json"; do
+          for f in "Wokwi仿真任务/work 01/diagram.json" "Wokwi仿真任务/work 02/diagram.json" "Wokwi仿真任务/work 03/diagram.json" "Wokwi仿真任务/work 04/diagram.json"; do
             python -m json.tool "$f" > /dev/null
           done
 
       - name: Run work4 protocol self-test
-        working-directory: "work 04"
+        working-directory: "Wokwi仿真任务/work 04"
         run: python selftest.py
