@@ -23,7 +23,7 @@ jobs:
 
       - name: Compile MicroPython entry points
         run: |
-          python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py"
+          python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py" "K210开发板/work 01/01.py"
 
       - name: Validate Wokwi diagrams
         run: |

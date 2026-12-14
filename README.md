@@ -15,9 +15,9 @@
 
 | 周次 | 主题 | 代码 | 学习资料 | 状态 |
 |---|---|---|---|---|
-| work 01 | 摄像头找颜色 / 色块检测与像素测量（MAIX Bit） | —（按关卡自行完成，未入库） | [README](K210开发板/work%2001/README.md) · [闯关指南](K210开发板/work%2001/闯关指南.md) · [NOTES](K210开发板/work%2001/NOTES.md) | 学习资料完成（2026-12-09）；实板验收待做 |
+| work 01 | 摄像头找颜色 / 色块检测与像素测量（MAIX Bit） | [01.py](K210开发板/work%2001/01.py) | [README](K210开发板/work%2001/README.md) · [闯关指南](K210开发板/work%2001/闯关指南.md) · [NOTES](K210开发板/work%2001/NOTES.md) | 学习资料完成（2026-12-09）；实板验收通过（2026-12-14） |
 
-> K210 第一周学习资料已入库；任务书 DOCX/PDF 本地保存、不随公开仓库分发；本周不提供参考 `main.py`，代码由队员按闯关指南完成后决定是否入库。
+> K210 第一周学习资料与验收后的最终代码 `01.py` 已入库；任务书 DOCX/PDF 本地保存、不随公开仓库分发。
 
 > 每周目录里的 `README.md` 是任务、接线、常量和验收清单；`闯关指南.md` 是分关学习路径；`NOTES.md` 是学习记录与复盘。
 
@@ -34,12 +34,12 @@
 
 1. 安装 MaixPy IDE，用 Type-C 数据线连接开发板，选择板型与串口（FT2232D 批次会显示两个串口，选第一个）。
 2. 运行官方摄像头例程，确认 2.4 寸屏出现实时画面。
-3. 按 [`K210开发板/work 01/闯关指南.md`](K210开发板/work%2001/闯关指南.md) 逐关学习；阈值用色块工具现场重标，结果记入 NOTES。
+3. 按 [`K210开发板/work 01/闯关指南.md`](K210开发板/work%2001/闯关指南.md) 逐关学习；阈值用色块工具现场重标，结果记入 NOTES；完成后可与 [`01.py`](K210开发板/work%2001/01.py) 对照。
 
 ## 验证
 
 ```bash
-python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py"
+python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py" "K210开发板/work 01/01.py"
 
 for f in "Wokwi仿真任务/work 01/diagram.json" "Wokwi仿真任务/work 02/diagram.json" "Wokwi仿真任务/work 03/diagram.json" "Wokwi仿真任务/work 04/diagram.json"; do
   python -m json.tool "$f" > /dev/null
@@ -50,12 +50,12 @@ cd "Wokwi仿真任务/work 04" && python selftest.py   # 39 passed, 0 failed
 
 GitHub Actions 在 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 里跑同样的检查。
 
-K210 第一周只有学习资料，没有入库的 `main.py`，CI 暂不检查 K210；实板验收按 [`K210开发板/work 01/README.md`](K210开发板/work%2001/README.md) 的验收清单执行，证据记入 NOTES。等 `main.py` 入库后再加入 `py_compile` 检查。
+K210 第一周的 `01.py` 依赖 MaixPy 专有模块（`sensor`、`lcd`），CI 只做 `py_compile` 语法检查，无法代替实板验证；实板验收按 [`K210开发板/work 01/README.md`](K210开发板/work%2001/README.md) 的验收清单执行，证据记入 NOTES。
 
 ## 目录说明
 
 - `Wokwi仿真任务/work 01`–`work 04`：每周的代码、接线、任务说明、闯关指南和学习记录；
-- `K210开发板/work 01`：第一周学习资料（README、闯关指南、NOTES），基于 Sipeed MAIX Bit 套件；任务书本地保存，不随公开仓库分发；代码由队员按关卡完成；
+- `K210开发板/work 01`：第一周学习资料（README、闯关指南、NOTES）与验收后的最终代码 `01.py`，基于 Sipeed MAIX Bit 套件；任务书本地保存，不随公开仓库分发；
 - `hardware/`、`software/`、`docs/`、`test/`：后续硬件、软件、文档和测试资料的预留目录；
 - `.github/workflows/`：CI 检查；
 - `README.md`、`LICENSE`：项目说明与 MIT 许可。
