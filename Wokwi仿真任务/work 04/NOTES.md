@@ -88,7 +88,7 @@
 ## 最终自查结果
 
 - `python -m py_compile main.py`：通过。
-- `python selftest.py`：**39 passed, 0 failed**（覆盖 USB/UART、ECHO、超长帧只报一次、恢复、32 字节边界、20 条顺序、CRLF、坏 UTF-8）。
+- `python selftest.py`：**45 passed, 0 failed**（覆盖 USB/UART、R/O/W/H/?、ECHO、超长帧只报一次、恢复、32 字节边界、20 条顺序、CRLF、坏 UTF-8）。
 - `python -m json.tool diagram.json`：OK。
 - `on_tick` 5 行，无 `sleep`/`print`；常量在文件开头并有注释；`STATIC`/`VERBS` + `.get()` 查表；`uart.any()`/`poller.poll(0)` 非阻塞。
 - Wokwi 仿真：欢迎信息、单字符、SET/BREATHE/STATUS、脏数据、呼吸、20 条压力测试、超长帧报错 + `STATUS` 恢复均通过。

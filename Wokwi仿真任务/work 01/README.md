@@ -57,6 +57,7 @@ Wokwi 元件类型：
 |---|---|
 | `闯关指南.md` | 六关学习路径、填空骨架、验收点、排错表 |
 | `main.py` | 已通过验收的最终实现：单色、全亮/全灭、两两混色循环 |
+| `selftest.py` | PC 侧自测，不依赖 Wokwi |
 | `diagram.json` | 电路连线（已按共阴 RGB + GP10/11/12 配置） |
 | `README.md` | 任务、接线、运行方式 |
 | `NOTES.md` | 学习记录（进度与代码验收状态已更新） |
@@ -77,4 +78,4 @@ Wokwi 元件类型：
 
 ## 开源许可
 
-本项目采用 [MIT License](../LICENSE)。
+本项目采用 [MIT License](../../LICENSE)。
