@@ -67,6 +67,7 @@ Wokwi 元件类型：
 |---|---|
 | `闯关指南.md` | 六关学习路径、填空骨架、验收点、排错表 |
 | `main.py` | 已通过验收的最终实现：软件 PWM 呼吸灯 |
+| `selftest.py` | PC 侧自测，不依赖 Wokwi |
 | `diagram.json` | 沿用 work1 的共阴 RGB 接线 |
 | `README.md` | 任务、常量、接线、运行方式 |
 | `NOTES.md` | 学习记录（进度与代码验收状态已更新） |
@@ -83,4 +84,4 @@ Wokwi 元件类型：
 
 ## 开源许可
 
-本项目采用 [MIT License](../LICENSE)。
+本项目采用 [MIT License](../../LICENSE)。

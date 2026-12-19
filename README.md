@@ -6,9 +6,9 @@
 
 | 周次 | 主题 | 代码 | 学习资料 | 状态 |
 |---|---|---|---|---|
-| work 01 | GPIO 点亮 RGB 灯 / 颜色循环 | [main.py](Wokwi仿真任务/work%2001/main.py) | [README](Wokwi仿真任务/work%2001/README.md) · [闯关指南](Wokwi仿真任务/work%2001/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2001/NOTES.md) | 代码已完成（2026-11-14） |
-| work 02 | 软件 PWM 呼吸灯 | [main.py](Wokwi仿真任务/work%2002/main.py) | [README](Wokwi仿真任务/work%2002/README.md) · [闯关指南](Wokwi仿真任务/work%2002/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2002/NOTES.md) | 代码已完成（2026-12-01） |
-| work 03 | 定时器中断 PWM / 三路彩色流转 | [main.py](Wokwi仿真任务/work%2003/main.py) | [README](Wokwi仿真任务/work%2003/README.md) · [闯关指南](Wokwi仿真任务/work%2003/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2003/NOTES.md) | 代码已完成（2026-11-28） |
+| work 01 | GPIO 点亮 RGB 灯 / 颜色循环 | [main.py](Wokwi仿真任务/work%2001/main.py) | [README](Wokwi仿真任务/work%2001/README.md) · [闯关指南](Wokwi仿真任务/work%2001/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2001/NOTES.md) · [selftest.py](Wokwi仿真任务/work%2001/selftest.py) | 代码已完成（2026-11-14） |
+| work 02 | 软件 PWM 呼吸灯 | [main.py](Wokwi仿真任务/work%2002/main.py) | [README](Wokwi仿真任务/work%2002/README.md) · [闯关指南](Wokwi仿真任务/work%2002/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2002/NOTES.md) · [selftest.py](Wokwi仿真任务/work%2002/selftest.py) | 代码已完成（2026-12-01） |
+| work 03 | 定时器中断 PWM / 三路彩色流转 | [main.py](Wokwi仿真任务/work%2003/main.py) | [README](Wokwi仿真任务/work%2003/README.md) · [闯关指南](Wokwi仿真任务/work%2003/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2003/NOTES.md) · [selftest.py](Wokwi仿真任务/work%2003/selftest.py) | 代码已完成（2026-11-28） |
 | work 04 | UART 文本协议 / 串口遥控呼吸灯 | [main.py](Wokwi仿真任务/work%2004/main.py) | [README](Wokwi仿真任务/work%2004/README.md) · [闯关指南](Wokwi仿真任务/work%2004/闯关指南.md) · [NOTES](Wokwi仿真任务/work%2004/NOTES.md) · [selftest.py](Wokwi仿真任务/work%2004/selftest.py) | 仿真/文档完成（2026-12-07）；硬件 UART 待验 |
 
 ## 项目进度（K210 开发板）
@@ -39,16 +39,10 @@
 ## 验证
 
 ```bash
-python -m py_compile "Wokwi仿真任务/work 01/main.py" "Wokwi仿真任务/work 02/main.py" "Wokwi仿真任务/work 03/main.py" "Wokwi仿真任务/work 04/main.py" "K210开发板/work 01/01.py"
-
-for f in "Wokwi仿真任务/work 01/diagram.json" "Wokwi仿真任务/work 02/diagram.json" "Wokwi仿真任务/work 03/diagram.json" "Wokwi仿真任务/work 04/diagram.json"; do
-  python -m json.tool "$f" > /dev/null
-done
-
-cd "Wokwi仿真任务/work 04" && python selftest.py   # 39 passed, 0 failed
+python scripts/verify.py
 ```
 
-GitHub Actions 在 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 里跑同样的检查。
+这条命令会做语法编译、检查 Wokwi `diagram.json`、跑 work 01–04 的 PC 自测，并核对 Markdown 相对链接。Windows / Linux 都可以直接运行。GitHub Actions 在 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 里跑同样的检查。
 
 K210 第一周的 `01.py` 依赖 MaixPy 专有模块（`sensor`、`lcd`），CI 只做 `py_compile` 语法检查，无法代替实板验证；实板验收按 [`K210开发板/work 01/README.md`](K210开发板/work%2001/README.md) 的验收清单执行，证据记入 NOTES。
 
@@ -57,6 +51,7 @@ K210 第一周的 `01.py` 依赖 MaixPy 专有模块（`sensor`、`lcd`），CI 
 - `Wokwi仿真任务/work 01`–`work 04`：每周的代码、接线、任务说明、闯关指南和学习记录；
 - `K210开发板/work 01`：第一周学习资料（README、闯关指南、NOTES）与验收后的最终代码 `01.py`，基于 Sipeed MAIX Bit 套件；任务书本地保存，不随公开仓库分发；
 - `hardware/`、`software/`、`docs/`、`test/`：后续硬件、软件、文档和测试资料的预留目录；
+- `scripts/verify.py`：跨平台仓库自检；
 - `.github/workflows/`：CI 检查；
 - `README.md`、`LICENSE`：项目说明与 MIT 许可。
 

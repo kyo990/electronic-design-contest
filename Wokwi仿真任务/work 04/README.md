@@ -156,7 +156,7 @@ Wokwi 元件类型：
    `diagram.json` 里已把 `serialMonitor.display` 设为 `always`，监视器会一直显示；如果面板被折叠，点底部标签或小箭头展开。
 5. 做任务一“回显”验收：把 `ECHO` 改成 `True` 再运行，输入什么就回什么；演示完改回 `False`。
 6. 做压力测试：连续快速发送 20 条指令，回执应全部按顺序出现，灯不卡顿。
-7. （可选）在 `work 04` 目录运行 `python selftest.py`：用假的 `machine`/`select` 在 PC 上回归两条通道，最后一行为 `39 passed, 0 failed`。
+7. （可选）在 `work 04` 目录运行 `python selftest.py`：用假的 `machine`/`select` 在 PC 上回归两条通道，最后一行为 `45 passed, 0 failed`。
 8. 验证通过后，把 `main.py`（和改过的 `diagram.json`）同步回本目录。
 
 ## 本目录文件
@@ -165,7 +165,7 @@ Wokwi 元件类型：
 |---|---|
 | `闯关指南.md` | 九关学习路径、填空骨架、验收点、排错表 |
 | `main.py` | 双通道（USB CDC / UART0）最终实现 |
-| `selftest.py` | PC 侧协议自测（39 项），不依赖 Wokwi |
+| `selftest.py` | PC 侧协议自测（45 项），不依赖 Wokwi |
 | `diagram.json` | RGB 三路；仿真阶段监视器走 USB（不接 GP0/GP1） |
 | `README.md` | 任务、协议、常量、接线、运行方式 |
 | `NOTES.md` | 已完成的学习记录与报告 |
@@ -229,4 +229,4 @@ Wokwi 监视器是**整行发送**：输入框里打 `R` 后按回车，Pico 才
 
 ## 开源许可
 
-本项目采用 [MIT License](../LICENSE)。
+本项目采用 [MIT License](../../LICENSE)。

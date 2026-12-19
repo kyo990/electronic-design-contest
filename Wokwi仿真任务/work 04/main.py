@@ -119,7 +119,7 @@ STATIC = {
 
 def handle_single(cmd):
     color = STATIC.get(cmd)
-    if color:
+    if color is not None:
         set_static(color[0], color[1], color[2])
         send("OK R=%d G=%d B=%d" % color)
         return True

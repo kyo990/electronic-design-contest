@@ -7,7 +7,7 @@
   - USE_UART = False 的 USB CDC 路径
   - USE_UART = True  的 UART0 路径
 
-最后一行为 “39 passed, 0 failed” 即通过。它只验证协议逻辑，
+最后一行为 “45 passed, 0 failed” 即通过。它只验证协议逻辑，
 不能替代 Wokwi 的在线验收和真实硬件的 UART 验收。
 """
 
@@ -142,6 +142,15 @@ def run_usb_tests():
     check("USB R", usb_cmd(mod, "R\n") == "OK R=255 G=0 B=0\n")
     check("USB R duty", mod.duty == [255, 0, 0], mod.duty)
     check("USB R disables breathe", mod.breathe_on is False)
+
+    check("USB O", usb_cmd(mod, "O\n") == "OK R=0 G=0 B=0\n")
+    check("USB O duty", mod.duty == [0, 0, 0], mod.duty)
+    check("USB W", usb_cmd(mod, "W\n") == "OK R=255 G=255 B=255\n")
+    help_out = usb_cmd(mod, "H\n")
+    check("USB H", "STATUS" in help_out and "SET R|G|B 0-255" in help_out, help_out)
+    q_out = usb_cmd(mod, "?\n")
+    check("USB ?", "BREATHE ON|OFF" in q_out, q_out)
+    check("USB restore R", usb_cmd(mod, "R\n") == "OK R=255 G=0 B=0\n")
 
     check("USB SET G", usb_cmd(mod, "SET G 128\n") == "OK G=128\n")
     check("USB SET G duty", mod.duty == [255, 128, 0], mod.duty)
